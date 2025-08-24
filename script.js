@@ -1,15 +1,17 @@
 const myLibrary = [];
 
-function Book(title,author, pages,read,publishedyear) {
-    if(!new.target) {
-        throw Error("Please use 'new' for the constructor.")
+class Book {
+    constructor(title, author, pages, read, publishedyear) {
+        if (!new.target) {
+            throw Error("Please use 'new' for the constructor.");
+        }
+        this.title = title;
+        this.author = author;
+        this.id = crypto.randomUUID();
+        this.pages = Number(pages);
+        this.read = read;
+        this.publishedyear = Number(publishedyear);
     }
-    this.title = title;
-    this.author = author;
-    this.id = crypto.randomUUID();
-    this.pages = Number(pages);
-    this.read = read;
-    this.publishedyear = Number(publishedyear);
 }
 
 function displayBook () {
